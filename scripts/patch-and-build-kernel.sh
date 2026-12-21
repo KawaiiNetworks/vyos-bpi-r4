@@ -21,6 +21,10 @@ patch -p1 < $PROJECT_ROOT/patches/vyos-build/0002-inotify-support-for-stackable-
 patch -p1 < $PROJECT_ROOT/patches/vyos-build/0003-build-linux-perf-package.patch
 # patch -p1 < $PROJECT_ROOT/vyos-arm64-build/vyos-build/scripts/package-build/linux-kernel/patches/kernel/v4-0001-nft_ct-Added-nfct_seqadj_ext_add-for-DNAT-ed-conn.patch # this patch is already included in 6.18-main
 
+# these patches are from vyos/vyos-build
+patch -p1 < $PROJECT_ROOT/patches/vyos-build/0004-l2tp-defer-route-at-tunnel-create.patch
+patch -p1 < $PROJECT_ROOT/patches/vyos-build/0005-arm64-fix-relative-syscalltbl-path-in-Makefile.sysc.patch
+patch -p1 < $PROJECT_ROOT/patches/vyos-build/0006-perf-jitdump-include-linux-string.h-for-strlcpy.patch
 
 # these patches are authored by kawaii networks
 patch -p1 < $PROJECT_ROOT/patches/BPI-Router-Linux/0001-bpi-r4-eth-name.patch
