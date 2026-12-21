@@ -1,13 +1,10 @@
-diff --git a/data/architectures/arm64.toml b/data/architectures/arm64.toml
-index 6837232f..39259c10 100644
 --- a/data/architectures/arm64.toml
 +++ b/data/architectures/arm64.toml
-@@ -5,4 +5,11 @@ packages = [
- ]
- bootloaders = "grub-efi"
- squashfs_compression_type = "xz -b 256k -always-use-fragments -no-recovery"
--serial_interface = "ttyAMA0,115200"
-+serial_interface = "ttyS0,115200"
+@@ -9,3 +9,11 @@
+ 
+ [boot_settings]
+   console_type = "ttyAMA"
++
 +[additional_repositories.nexttrace]
 +  architecture = "arm64"
 +  url = "https://github.com/nxtrace/nexttrace-debs/releases/latest/download"

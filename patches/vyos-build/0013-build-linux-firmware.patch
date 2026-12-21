@@ -1,17 +1,15 @@
-diff --git a/scripts/package-build/linux-kernel/build-linux-firmware.sh b/scripts/package-build/linux-kernel/build-linux-firmware.sh
-index 2b1fa7b7..d7511c9e 100755
 --- a/scripts/package-build/linux-kernel/build-linux-firmware.sh
 +++ b/scripts/package-build/linux-kernel/build-linux-firmware.sh
-@@ -22,7 +22,7 @@ fi
+@@ -22,7 +22,7 @@
+ fi
  
- result=()
  # Retrieve firmware blobs from source files
--FW_FILES=$(find ${LINUX_SRC}/debian/linux-image/lib/modules/${KERNEL_VERSION}${KERNEL_SUFFIX}/kernel/drivers/net -name *.ko | xargs modinfo | grep "^firmware:" | awk '{print $2}')
-+FW_FILES=$(find ./SD/BPI-ROOT/lib/modules/${KERNEL_VERSION}${KERNEL_SUFFIX}/kernel/drivers/net -name *.ko | xargs modinfo | grep "^firmware:" | awk '{print $2}')
+-FW_FILES=$(find ${KERNEL_DIR}/debian/linux-image-${KERNEL_VERSION}${KERNEL_SUFFIX}/lib/modules/${KERNEL_VERSION}${KERNEL_SUFFIX}/kernel/drivers/net -name *.ko* | xargs modinfo | grep "^firmware:" | awk '{print $2}')
++FW_FILES=$(find ./SD/BPI-ROOT/lib/modules/${KERNEL_VERSION}${KERNEL_SUFFIX}/kernel/drivers/net -name *.ko* | xargs modinfo | grep "^firmware:" | awk '{print $2}')
  
  # Debian package will use the descriptive Git commit as version
  GIT_COMMIT=$(cd ${CWD}/${LINUX_FIRMWARE}; git describe --always)
-@@ -48,6 +48,21 @@ mkdir -p "${LINUX_FIRMWARE_BUILD_DIR}"
+@@ -51,6 +51,21 @@
      ./copy-firmware.sh "${CWD}/${LINUX_FIRMWARE_BUILD_DIR}"
  )
  
@@ -30,7 +28,6 @@ index 2b1fa7b7..d7511c9e 100755
 +    fi
 +done
 +
- # Copy firmware file from linux firmware build directory into
- # assembly folder for the vyos-firmware package
- SED_REPLACE="s@${CWD}/${LINUX_FIRMWARE}/@@"
-
+ # iwlwifi declares only its highest API/core version, but falls back to older
+ # API versions at runtime - which are often the only ones linux-firmware ships.
+ # Add the newest available ucode at or below the declared version, plus PNVM.

@@ -7,7 +7,7 @@ set -e
 cd vyos-arm64-build
 
 ### vyos-1x
-git clone --recursive https://github.com/vyos/vyos-1x -b current --single-branch vyos-build/scripts/package-build/vyos-1x/vyos-1x
+git clone --recursive https://github.com/vyos/vyos-1x -b rolling --single-branch vyos-build/scripts/package-build/vyos-1x/vyos-1x
 # fixing unknown internal blob file
 # i don't know what is this file and why it's not in the repo
 # without this file, the build will failed
@@ -15,9 +15,6 @@ git clone --recursive https://github.com/vyos/vyos-1x -b current --single-branch
 # https://github.com/vyos/vyos-1x/commit/dd5f9c19550c1f8ccb5e93bab0b604f9f9e1383e
 cp data/reftree.cache vyos-build/scripts/package-build/vyos-1x/vyos-1x/data/reftree.cache
 # apply patches
-patch --no-backup-if-mismatch -p1 -d vyos-build/scripts/package-build/vyos-1x/vyos-1x < data/vyos-1x-003-increase_vyshim_init_timeout.patch
-# Error: OCI runtime error: crun: cannot set memory+swap limit less than the memory limit
-patch --no-backup-if-mismatch -p1 -d vyos-build/scripts/package-build/vyos-1x/vyos-1x < data/vyos-1x-005-fix_podman_service.patch
 patch --no-backup-if-mismatch -p1 -d vyos-build/scripts/package-build/vyos-1x/vyos-1x < data/vyos-1x-006-install-image-reserve-gap.patch
 # https://github.com/vyos/vyos-1x/commit/1478516ae437f19ebeb7d6ff9b83dd74f8e76758
 sed -i 's/all: clean copyright/all: clean/' vyos-build/scripts/package-build/vyos-1x/vyos-1x/Makefile
